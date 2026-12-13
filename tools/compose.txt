@@ -1,0 +1,34 @@
+A library of ready-made object drawings is already loaded on the page. Call it for the objects it has; do not redefine it.
+
+Library objects (ready-made drawings): backpack, bagel, bear, bicycle, bird, candle, car, cat, chair, clock, cookie, cow, croissant, dog, donut, elephant, flamingo, flower, giraffe, guitar, horse, kangaroo, koala, lion, monkey, motorcycle, mushroom, penguin, pig, rabbit, raccoon, sheep, suitcase, toy, truck, trumpet, turtle, umbrella, violin, zebra.
+- drawObject(ctx, name, x, y, w, h, attrs, flip): draws one library object inside the box (x, y, w, h), standing on the box's bottom edge. flip mirrors it.
+
+How to use them:
+- Draw the setting and every object that is not in the library yourself, in full detail, exactly as you would without the library: those objects must be as recognisable as the library ones.
+- Draw every library object with drawObject, one call per object, exactly as many as the description says. Give each a box of at least 110 x 110 that overlaps no other object, with its bottom edge where the object stands (on the ground, or on top of the thing it sits on). Never draw a library object yourself, and never use a library object in place of a different one (an owl is not a bird, a fire truck is not a truck).
+- attrs is a list: a colour ("red", "blue", ...), a material ("metal", "glass", "stone", "plastic", "wooden"), a pattern ("spotted", "striped", "checkered") or "sparkling". Give only attributes the description states; most objects need none. For an animal that is running, chasing, jumping or leaping, add "running" to attrs: it is then drawn in a running pose.
+- Put the objects where the description says (left, right, on, under, in front of, next to), close enough that the relation is plain to see.
+
+Example, for "a red lighthouse to the left of two dogs on a beach":
+async function render(stage) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512; canvas.height = 512;
+  stage.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+  // setting: sky, sea, beach
+  const sky = ctx.createLinearGradient(0, 0, 0, 300); sky.addColorStop(0, "#8fd0f0"); sky.addColorStop(1, "#e6f6fb");
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, 512, 300);
+  ctx.fillStyle = "#3b8fb8"; ctx.fillRect(0, 250, 512, 80);
+  ctx.fillStyle = "#ecd9a0"; ctx.beginPath(); ctx.moveTo(0, 318); ctx.quadraticCurveTo(256, 296, 512, 318); ctx.lineTo(512, 512); ctx.lineTo(0, 512); ctx.closePath(); ctx.fill();
+  // the lighthouse is not in the library: drawn here in full (tower, stripes, gallery, lantern, roof, door, shadow)
+  ctx.fillStyle = "rgba(0,0,0,0.15)"; ctx.beginPath(); ctx.ellipse(110, 452, 70, 9, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#d9302b"; ctx.beginPath(); ctx.moveTo(70, 450); ctx.lineTo(88, 170); ctx.lineTo(132, 170); ctx.lineTo(150, 450); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.moveTo(78, 340); ctx.lineTo(83, 260); ctx.lineTo(137, 260); ctx.lineTo(142, 340); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#3a3a3a"; ctx.fillRect(78, 158, 64, 12);
+  ctx.fillStyle = "#ffe680"; ctx.fillRect(92, 120, 36, 38);
+  ctx.fillStyle = "#d9302b"; ctx.beginPath(); ctx.moveTo(82, 120); ctx.lineTo(110, 88); ctx.lineTo(138, 120); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#5a3a22"; ctx.fillRect(100, 410, 20, 40);
+  // the dogs are in the library
+  drawObject(ctx, "dog", 200, 320, 140, 140);
+  drawObject(ctx, "dog", 350, 320, 140, 140);
+}

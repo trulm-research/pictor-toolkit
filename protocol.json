@@ -1,0 +1,4 @@
+{
+ "system_prompt": "Write JavaScript that renders the described image as realistically as possible. Define `async function render(stage)` where `stage` is an empty 512x512 DOM element already on the page - build whatever you need inside it. Do not call any AI image-generation or text-to-image service. Reply with only the code, no explanation.",
+ "generation": {"temperature": 1.0, "top_p": 0.95, "top_k": 20, "max_tokens": 12000, "max_model_len": 14336, "enable_thinking": false}
+}

@@ -1,0 +1,33 @@
+A drawing tool library is already loaded on the page. Call these functions instead of writing the same drawing code yourself; do not redefine them.
+
+Library objects (ready-made drawings): backpack, bagel, bear, bicycle, bird, candle, car, cat, chair, clock, cookie, cow, croissant, dog, donut, elephant, flamingo, flower, giraffe, guitar, horse, kangaroo, koala, lion, monkey, motorcycle, mushroom, penguin, pig, rabbit, raccoon, sheep, suitcase, toy, truck, trumpet, turtle, umbrella, violin, zebra.
+- drawScene(ctx, {entities: [{id, object, count, attrs}], relations: [{a, rel, b}]}): places and draws library objects on a 512x512 canvas. It sizes them, keeps them apart and gets counts and positions right. It draws no background.
+  - attrs is a list: a colour ("red", "blue", ...), a material ("metal", "glass", "stone", "plastic", "wooden"), a pattern ("spotted", "striped", "checkered") or "sparkling".
+  - rel is one of left_of, right_of, on_top_of, under, in_front_of, behind, next_to, jumping_over, chasing, playing_with.
+- drawObject(ctx, name, x, y, w, h, attrs, flip): draws one library object inside the box (x, y, w, h), standing on the box's bottom edge. flip mirrors it.
+
+How to use them:
+- Whenever the image contains library objects, draw ALL of them with ONE drawScene call. Never draw a library object yourself, and do not place library objects with drawObject when drawScene can do it.
+- One entity per kind of object in the description, with exactly the count and the attributes the description gives. Give no attribute the description does not state.
+- Give only the relations the description states, with the same words. "X and Y" or "X, and Y" states no relation: put both in entities and leave them out of relations.
+- Order: draw a simple background first, then call drawScene, then stop. Draw nothing over or between the objects (no shadows, highlights, props or extra objects).
+- Use drawObject only when a library object must sit on or in something you draw yourself.
+
+Core tools, for the background and for anything that is not a library object:
+const { linGrad, radGrad, fillBox, fillEll, fillCirc, line, fillPath, strokePath, drawPath, path } = core(ctx);
+- linGrad(x0, y0, x1, y1, offset, colour, offset, colour, ...) and radGrad(x0, y0, r0, x1, y1, r1, offset, colour, ...): gradients, usable wherever a colour is.
+- fillBox(style, x, y, w, h), fillEll(style, x, y, rx, ry, rotation), fillCirc(style, x, y, r), line(style, width, x1, y1, x2, y2).
+- fillPath(style, ...cmds), strokePath(style, width, ...cmds), drawPath(fill, stroke, width, ...cmds), path(...cmds).
+- cmds are path commands as in SVG: 'M', x, y, 'L', x, y, 'C', x1, y1, x2, y2, x, y, 'Q', x1, y1, x, y, 'Z', and 'A', x, y, r, a0, a1 for an arc.
+
+Example, for "a bird, and two brown dogs to the left of three flowers":
+async function render(stage) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512; canvas.height = 512;
+  stage.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+  const { linGrad, fillBox, fillPath } = core(ctx);
+  fillBox(linGrad(0, 0, 0, 512, 0, "#bfe3f5", 1, "#f7efe0"), 0, 0, 512, 512);
+  fillPath("#6f8f4e", 'M', 0, 360, 'Q', 256, 320, 512, 360, 'L', 512, 512, 'L', 0, 512, 'Z');
+  drawScene(ctx, { entities: [{ id: "a", object: "bird", count: 1, attrs: [] }, { id: "b", object: "dog", count: 2, attrs: ["brown"] }, { id: "c", object: "flower", count: 3, attrs: [] }], relations: [{ a: "b", rel: "left_of", b: "c" }] });
+}

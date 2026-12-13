@@ -1,0 +1,10 @@
+pictor-toolkit
+
+This package builds on "Code-based Image Generation: Benchmarking, Baselines, and Improved Rewards"
+(Wang, Liang, Leng, Zheng; arXiv:2612.02434), code at https://github.com/codeimagegen/codeimagegen, Apache-2.0.
+
+From that repository, unchanged: renderer/render_worker.mjs, renderer/render_baseline.js, and the system prompt and
+decoding settings in protocol.json. generate.py follows that repository's generation code.
+
+The drawings in src/library.json and tools/bundle.js were written by Pictor-27B
+(https://huggingface.co/CodeImageGen/Pictor-27B, Apache-2.0) and selected with an automatic judge.
